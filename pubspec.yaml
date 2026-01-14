@@ -1,0 +1,17 @@
+name: universal_validator
+description: A universal, country-aware form validation library for Dart and Flutter. Supports global validators (email, phone, password) and country-specific validators (India-first, scalable to all countries).
+version: 1.0.0
+homepage: https://github.com/srinad/universal_validator
+repository: https://github.com/srinad/universal_validator
+issue_tracker: https://github.com/srinad/universal_validator/issues
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.24.0
