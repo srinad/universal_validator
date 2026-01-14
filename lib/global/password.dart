@@ -25,12 +25,12 @@ class PasswordValidator extends Validator<String> {
     bool number = true,
     bool specialChar = false,
     String? errorMessage,
-  })  : _minLength = minLength,
-        _requireUppercase = uppercase,
-        _requireLowercase = lowercase,
-        _requireNumber = number,
-        _requireSpecialChar = specialChar,
-        _errorMessage = errorMessage;
+  }) : _minLength = minLength,
+       _requireUppercase = uppercase,
+       _requireLowercase = lowercase,
+       _requireNumber = number,
+       _requireSpecialChar = specialChar,
+       _errorMessage = errorMessage;
 
   @override
   ValidationResult validate(String? value) {
@@ -73,8 +73,7 @@ class PasswordValidator extends Validator<String> {
     if (_requireSpecialChar &&
         !value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
       return ValidationResult.failure(
-        _errorMessage ??
-            'Password must contain at least one special character',
+        _errorMessage ?? 'Password must contain at least one special character',
       );
     }
 

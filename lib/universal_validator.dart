@@ -1,11 +1,11 @@
-/// A universal, country-aware form validation library for Dart and Flutter.
+/// A professional, country-aware form validation library for Dart and Flutter.
 ///
 /// Supports:
 /// - Global validators (email, phone, password, required, length, numeric, url)
 /// - Country-specific validators (India-first, scalable to all countries)
 /// - Works in both pure Dart and Flutter Form/TextFormField
 /// - Clean, extensible, and pub.dev ready
-library universal_validator;
+library form_validator_pro;
 
 // Core exports
 export 'core/validator.dart';
@@ -106,14 +106,8 @@ class Validator {
   /// Validator.phone()
   /// Validator.phone(countryCode: 'IN')
   /// ```
-  static PhoneValidator phone({
-    String? countryCode,
-    String? errorMessage,
-  }) {
-    return PhoneValidator(
-      countryCode: countryCode,
-      errorMessage: errorMessage,
-    );
+  static PhoneValidator phone({String? countryCode, String? errorMessage}) {
+    return PhoneValidator(countryCode: countryCode, errorMessage: errorMessage);
   }
 
   /// Creates a password validator.
@@ -225,16 +219,16 @@ class Validator {
 ///
 /// Usage:
 /// ```dart
-/// final validator = UniversalValidator(country: Country.india);
+/// final validator = FormValidatorPro(country: Country.india);
 /// validator.gst()
 /// ```
-class UniversalValidator {
+class FormValidatorPro {
   final Country? _country;
 
-  /// Creates a UniversalValidator instance.
+  /// Creates a FormValidatorPro instance.
   ///
   /// [country] is the country context for country-specific validators.
-  UniversalValidator({Country? country}) : _country = country;
+  FormValidatorPro({Country? country}) : _country = country;
 
   /// Creates a required field validator.
   RequiredValidator required([String? errorMessage]) {
@@ -313,9 +307,7 @@ class UniversalValidator {
     if (_country == Country.india) {
       return Validator.india.pan(errorMessage);
     }
-    throw UnsupportedError(
-      'PAN validator is only available for Country.india',
-    );
+    throw UnsupportedError('PAN validator is only available for Country.india');
   }
 
   /// Creates an Indian GST validator.
@@ -325,9 +317,7 @@ class UniversalValidator {
     if (_country == Country.india) {
       return Validator.india.gst(errorMessage);
     }
-    throw UnsupportedError(
-      'GST validator is only available for Country.india',
-    );
+    throw UnsupportedError('GST validator is only available for Country.india');
   }
 
   /// Creates an Indian Aadhaar validator.

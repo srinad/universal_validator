@@ -1,8 +1,8 @@
-# Universal Validator
+# Form Validator Pro
 
-[![pub package](https://img.shields.io/pub/v/universal_validator.svg)](https://pub.dev/packages/universal_validator)
+[![pub package](https://img.shields.io/pub/v/form_validator_pro.svg)](https://pub.dev/packages/form_validator_pro)
 
-A universal, country-aware form validation library for Dart and Flutter. Supports global validators (email, phone, password) and country-specific validators (India-first, scalable to all countries).
+A professional, country-aware form validation library for Dart and Flutter. Supports global validators (email, phone, password) and country-specific validators (India-first, scalable to all countries).
 
 ## Features
 
@@ -22,7 +22,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  universal_validator: ^1.0.0
+  form_validator_pro: ^1.0.0
 ```
 
 Then run:
@@ -38,7 +38,7 @@ dart pub get
 ### Basic Usage
 
 ```dart
-import 'package:universal_validator/universal_validator.dart';
+import 'package:form_validator_pro/form_validator_pro.dart';
 
 // Email validation
 final emailValidator = Validator.email();
@@ -222,7 +222,7 @@ Validator.india.mobile('Invalid mobile number')
 You can also use the instance-based API for country-aware validation:
 
 ```dart
-final validator = UniversalValidator(country: Country.india);
+final validator = FormValidatorPro(country: Country.india);
 
 // These methods automatically use India context
 validator.pan()
@@ -333,7 +333,7 @@ class IndiaForm extends StatelessWidget {
 ### Pure Dart Usage
 
 ```dart
-import 'package:universal_validator/universal_validator.dart';
+import 'package:form_validator_pro/form_validator_pro.dart';
 
 void main() {
   // Email validation
@@ -408,7 +408,7 @@ The package follows a clean architecture pattern:
 
 ```
 lib/
- ├── universal_validator.dart      # Main export file
+ ├── form_validator_pro.dart      # Main export file
  ├── core/                          # Core validation engine
  │   ├── validator.dart            # Base Validator class
  │   ├── validation_result.dart    # ValidationResult class
@@ -467,7 +467,7 @@ lib/
    }
    ```
 
-2. Export it in `lib/universal_validator.dart`
+2. Export it in `lib/form_validator_pro.dart`
 3. Add a static method to the `Validator` class
 
 ## Testing
@@ -490,4 +490,4 @@ This project is licensed under the MIT License.
 
 ## Support
 
-For issues, questions, or contributions, please visit the [GitHub repository](https://github.com/yourusername/universal_validator).
+For issues, questions, or contributions, please visit the [GitHub repository](https://github.com/srinad/form_validator_pro).

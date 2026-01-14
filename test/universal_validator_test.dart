@@ -1,4 +1,4 @@
-import 'package:universal_validator/universal_validator.dart';
+import 'package:form_validator_pro/form_validator_pro.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -66,10 +66,7 @@ void main() {
     });
 
     test('validates with custom requirements', () {
-      final validator = Validator.password(
-        minLength: 12,
-        specialChar: true,
-      );
+      final validator = Validator.password(minLength: 12, specialChar: true);
       expect(validator.validate('MyP@ssw0rd12').isValid, isTrue);
       expect(validator.validate('Password123').isValid, isFalse);
     });
@@ -86,7 +83,10 @@ void main() {
     test('rejects invalid PAN numbers', () {
       final validator = Validator.india.pan();
       expect(validator.validate('ABCD1234F').isValid, isFalse); // wrong length
-      expect(validator.validate('ABCDE12345').isValid, isFalse); // no last letter
+      expect(
+        validator.validate('ABCDE12345').isValid,
+        isFalse,
+      ); // no last letter
       expect(validator.validate('12345ABCDE').isValid, isFalse); // wrong format
     });
 
@@ -106,17 +106,32 @@ void main() {
 
     test('rejects invalid GST numbers', () {
       final validator = Validator.india.gst();
-      expect(validator.validate('27AAPFU0939F1Z').isValid, isFalse); // wrong length
-      expect(validator.validate('99AAPFU0939F1ZV').isValid, isFalse); // invalid state
-      expect(validator.validate('27INVALID1231ZV').isValid, isFalse); // invalid PAN
+      expect(
+        validator.validate('27AAPFU0939F1Z').isValid,
+        isFalse,
+      ); // wrong length
+      expect(
+        validator.validate('99AAPFU0939F1ZV').isValid,
+        isFalse,
+      ); // invalid state
+      expect(
+        validator.validate('27INVALID1231ZV').isValid,
+        isFalse,
+      ); // invalid PAN
     });
 
     test('validates state code range', () {
       final validator = Validator.india.gst();
       expect(validator.validate('01AAPFU0939F1ZV').isValid, isTrue); // state 01
       expect(validator.validate('38AAPFU0939F1ZV').isValid, isTrue); // state 38
-      expect(validator.validate('00AAPFU0939F1ZV').isValid, isFalse); // state 00
-      expect(validator.validate('39AAPFU0939F1ZV').isValid, isFalse); // state 39
+      expect(
+        validator.validate('00AAPFU0939F1ZV').isValid,
+        isFalse,
+      ); // state 00
+      expect(
+        validator.validate('39AAPFU0939F1ZV').isValid,
+        isFalse,
+      ); // state 39
     });
 
     test('uses custom error message', () {
@@ -136,7 +151,10 @@ void main() {
       final validator = Validator.india.aadhaar();
       expect(validator.validate('12345678901').isValid, isFalse); // 11 digits
       expect(validator.validate('1234567890123').isValid, isFalse); // 13 digits
-      expect(validator.validate('012345678901').isValid, isFalse); // starts with 0
+      expect(
+        validator.validate('012345678901').isValid,
+        isFalse,
+      ); // starts with 0
       // Note: Aadhaar can start with 1, so '112345678901' would be valid format-wise
       // but may fail other business rules. For now, we only check format.
     });
@@ -175,8 +193,14 @@ void main() {
 
     test('rejects invalid mobile numbers', () {
       final validator = Validator.india.mobile();
-      expect(validator.validate('1234567890').isValid, isFalse); // starts with 1
-      expect(validator.validate('5123456789').isValid, isFalse); // starts with 5
+      expect(
+        validator.validate('1234567890').isValid,
+        isFalse,
+      ); // starts with 1
+      expect(
+        validator.validate('5123456789').isValid,
+        isFalse,
+      ); // starts with 5
       expect(validator.validate('987654321').isValid, isFalse); // 9 digits
     });
   });
@@ -259,8 +283,9 @@ void main() {
     });
 
     test('AND chaining short-circuits on first failure', () {
-      final validator = Validator.required('Required error')
-          .and(Validator.email('Email error'));
+      final validator = Validator.required(
+        'Required error',
+      ).and(Validator.email('Email error'));
       final result = validator.validate('');
       expect(result.isValid, isFalse);
       expect(result.errorMessage, 'Required error'); // first error
@@ -274,22 +299,23 @@ void main() {
     });
 
     test('OR chaining short-circuits on first success', () {
-      final validator = Validator.email('Email error')
-          .or(Validator.phone(errorMessage: 'Phone error'));
+      final validator = Validator.email(
+        'Email error',
+      ).or(Validator.phone(errorMessage: 'Phone error'));
       final result = validator.validate('test@example.com');
       expect(result.isValid, isTrue); // first validator passes
     });
   });
 
-  group('UniversalValidator Instance API', () {
+  group('FormValidatorPro Instance API', () {
     test('creates validators with country context', () {
-      final validator = UniversalValidator(country: Country.india);
+      final validator = FormValidatorPro(country: Country.india);
       expect(validator.pan().validate('ABCDE1234F').isValid, isTrue);
       expect(validator.gst().validate('27AAPFU0939F1ZV').isValid, isTrue);
     });
 
     test('throws error for unsupported country validators', () {
-      final validator = UniversalValidator();
+      final validator = FormValidatorPro();
       expect(() => validator.pan(), throwsA(isA<UnsupportedError>()));
       expect(() => validator.gst(), throwsA(isA<UnsupportedError>()));
     });

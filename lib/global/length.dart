@@ -14,13 +14,10 @@ class LengthValidator extends Validator<String> {
   /// [errorMessage] is the custom error message to display on failure.
   ///
   /// At least one of [minLength] or [maxLength] must be provided.
-  LengthValidator({
-    int? minLength,
-    int? maxLength,
-    String? errorMessage,
-  })  : _minLength = minLength,
-        _maxLength = maxLength,
-        _errorMessage = errorMessage {
+  LengthValidator({int? minLength, int? maxLength, String? errorMessage})
+    : _minLength = minLength,
+      _maxLength = maxLength,
+      _errorMessage = errorMessage {
     assert(
       minLength != null || maxLength != null,
       'At least one of minLength or maxLength must be provided',

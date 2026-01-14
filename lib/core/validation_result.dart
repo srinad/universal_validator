@@ -14,20 +14,16 @@ class ValidationResult {
   ///
   /// [isValid] indicates whether validation passed.
   /// [errorMessage] is the error message if validation failed.
-  const ValidationResult({
-    required this.isValid,
-    this.errorMessage,
-  });
+  const ValidationResult({required this.isValid, this.errorMessage});
 
   /// Creates a successful validation result.
-  const ValidationResult.success()
-      : isValid = true,
-        errorMessage = null;
+  const ValidationResult.success() : isValid = true, errorMessage = null;
 
   /// Creates a failed validation result with an error message.
   const ValidationResult.failure(this.errorMessage) : isValid = false;
 
   @override
-  String toString() =>
-      isValid ? 'ValidationResult.success' : 'ValidationResult.failure($errorMessage)';
+  String toString() => isValid
+      ? 'ValidationResult.success'
+      : 'ValidationResult.failure($errorMessage)';
 }

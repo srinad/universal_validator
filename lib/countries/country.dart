@@ -2,8 +2,13 @@
 enum Country {
   /// India
   india,
-  // Add more countries as needed
-  // usa,
-  // uk,
-  // etc.
+
+  /// United States of America
+  usa,
+
+  /// United Kingdom
+  uk,
+
+  /// European Union
+  eu,
 }
